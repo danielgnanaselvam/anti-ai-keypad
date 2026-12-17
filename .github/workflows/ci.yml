@@ -21,9 +21,9 @@ jobs:
           java-version: 17
 
       # Verifies gradle-wrapper.jar is an official Gradle release (supply-chain check)
-      - uses: gradle/actions/wrapper-validation@v4
+      - uses: gradle/actions/wrapper-validation@v6
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Unit tests, lint and debug build
         run: |
