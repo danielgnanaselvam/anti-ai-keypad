@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Anti-AI Keypad</string>
+    <string name="ime_name">Anti-AI Keypad</string>
+    <string name="subtype_label">Scrambled numeric keypad</string>
+    <string name="switch_keyboard">Switch keyboard</string>
+    <string name="setup_title">Anti-AI Keypad</string>
+    <string name="setup_intro">A numeric keyboard whose digits move to random positions after every press. Cameras, smartwatches and motion sensors can still see where your finger goes, but no longer which digit you typed.\n\nThis app has no internet permission. It cannot send anything anywhere.</string>
+    <string name="setup_step1">1. Enable Anti-AI Keypad</string>
+    <string name="setup_step2">2. Switch to Anti-AI Keypad</string>
+    <string name="setup_try">Try it here:</string>
+    <string name="setup_hint">Tap here and enter some digits</string>
+    <string name="setup_footer">Use it for OTPs, PINs and bank logins. Tap \"Switch keyboard\" on the keypad to return to your normal keyboard.\n\nOpen source under Apache-2.0.</string>
+</resources>

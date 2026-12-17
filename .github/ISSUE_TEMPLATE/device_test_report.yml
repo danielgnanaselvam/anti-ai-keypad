@@ -1,0 +1,34 @@
+name: Device test report
+description: Share results of testing on your phone (see TESTING.md)
+labels: [testing]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Android, iOS]
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS version
+      placeholder: "e.g. Samsung Galaxy A54, Android 15 (One UI 7)"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version / commit
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Checklist results
+      description: Paste the checklist from TESTING.md and mark ✅ / ❌ with notes
+    validations:
+      required: true
+  - type: textarea
+    id: apps
+    attributes:
+      label: Apps and fields tested
+      placeholder: "e.g. HDFC MPIN: works. PhonePe UPI PIN: own keypad (expected). Gmail OTP: works"

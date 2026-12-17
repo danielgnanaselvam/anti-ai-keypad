@@ -1,0 +1,7 @@
+# Every change needs maintainer review. Security-critical paths are listed explicitly.
+*                                   @danielgnanaselvam
+/core/                              @danielgnanaselvam
+/keyboard/src/main/AndroidManifest.xml @danielgnanaselvam
+/**/build.gradle.kts                @danielgnanaselvam
+/.github/                           @danielgnanaselvam
+/ios/                               @danielgnanaselvam

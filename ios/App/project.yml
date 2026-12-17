@@ -1,0 +1,56 @@
+# XcodeGen spec. Generate the Xcode project on a Mac with:
+#   brew install xcodegen && xcodegen generate
+# The generated AntiAIKeypad.xcodeproj is not committed.
+name: AntiAIKeypad
+options:
+  bundleIdPrefix: org.antiaikeypad
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  AntiAIKeypadKit:
+    path: ../AntiAIKeypadKit
+targets:
+  AntiAIKeypad:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Anti-AI Keypad
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    dependencies:
+      - target: AntiAIKeypadKeyboard
+      - package: AntiAIKeypadKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.antiaikeypad.app
+  AntiAIKeypadKeyboard:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard]
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: Anti-AI Keypad
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            # SECURITY: must stay false. Without "Full Access" iOS blocks all
+            # network access for the keyboard. CI fails if this changes.
+            RequestsOpenAccess: false
+    dependencies:
+      - package: AntiAIKeypadKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.antiaikeypad.app.keyboard
