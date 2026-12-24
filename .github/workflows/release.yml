@@ -57,7 +57,7 @@ jobs:
           cp keyboard/build/outputs/apk/debug/keyboard-debug.apk "dist/anti-ai-keypad-${GITHUB_REF_NAME}-debug.apk"
           sha256sum dist/*.apk | tee dist/SHA256SUMS.txt
 
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           prerelease: true
           files: |
